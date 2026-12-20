@@ -1,0 +1,110 @@
+name: PayvandX Android APK Builder
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: payvandx-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build PayvandX APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android Licenses
+        run: |
+          yes | sdkmanager --licenses || true
+
+      - name: Install Android SDK 37.0
+        run: |
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-37.0"
+
+      - name: Verify Android SDK
+        run: |
+          echo "Checking Android SDK..."
+          test -d "$ANDROID_HOME/platforms/android-37.0"
+          echo "Android SDK 37.0 installed successfully"
+          sdkmanager --list_installed
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Verify Gradle Wrapper
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --version
+
+      - name: Generate Debug Keystore
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair \
+              -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Build APK
+        run: |
+          ./gradlew :app:assembleDebug \
+            --no-daemon \
+            --stacktrace
+
+      - name: Verify APK
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+
+          if [ ! -f "$APK" ]; then
+            echo "APK NOT FOUND!"
+            exit 1
+          fi
+
+          ls -lh "$APK"
+          echo "BUILD SUCCESSFUL!"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PayvandX-Messenger-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Error Reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PayvandX-Build-Error-Reports
+          path: |
+            **/build/reports/
+            **/build/outputs/logs/
+          if-no-files-found: ignore
+          retention-days: 7
