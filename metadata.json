@@ -1,0 +1,6 @@
+{
+  "name": "PayvandX",
+  "description": "Native Kotlin and Jetpack Compose messenger with phone verification, real-time chats, groups, 24h stories, and WebRTC voice and video calling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

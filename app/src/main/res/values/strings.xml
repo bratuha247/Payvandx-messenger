@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">PayvandX</string>
+    <string name="brand_full_name">PayvandX Messenger</string>
+    <string name="brand_slogan">Ҳамеша бо ҳам пайвандем!</string>
+    <string name="sign_in_google">Вуруд бо Google</string>
+    <string name="phone_verification_title">Тасдиқи рақами телефон</string>
+    <string name="phone_verification_subtitle">Барои амният ва ёфтани дӯстон рақами худро тасдиқ кунед</string>
+    <string name="send_otp">Фиристодани рамз</string>
+    <string name="verify_otp">Тасдиқи рамз</string>
+    <string name="resend_otp">Боз фиристодан</string>
+    <string name="tab_chats">Суҳбатҳо</string>
+    <string name="tab_stories">Ҳолатҳо</string>
+    <string name="tab_calls">Зангҳо</string>
+    <string name="tab_people">Дӯстон</string>
+    <string name="channel_messages_name">Паёмҳо ва гурӯҳҳо</string>
+    <string name="channel_calls_name">Зангҳои воридотӣ</string>
+    <string name="channel_active_call_name">Занги фаъол</string>
+</resources>

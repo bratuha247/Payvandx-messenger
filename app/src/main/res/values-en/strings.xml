@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">PayvandX</string>
+    <string name="brand_full_name">PayvandX Messenger</string>
+    <string name="brand_slogan">Ҳамеша бо ҳам пайвандем!</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="phone_verification_title">Verify Phone Number</string>
+    <string name="phone_verification_subtitle">Verify your phone number to secure your account and connect with friends</string>
+    <string name="send_otp">Send Code</string>
+    <string name="verify_otp">Verify Code</string>
+    <string name="resend_otp">Resend Code</string>
+    <string name="tab_chats">Chats</string>
+    <string name="tab_stories">Stories</string>
+    <string name="tab_calls">Calls</string>
+    <string name="tab_people">People</string>
+    <string name="channel_messages_name">Messages &amp; Groups</string>
+    <string name="channel_calls_name">Incoming Calls</string>
+    <string name="channel_active_call_name">Ongoing Call</string>
+</resources>
